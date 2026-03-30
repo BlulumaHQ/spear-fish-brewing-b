@@ -31,15 +31,15 @@ const beersOnTap = [
     style: "Hazy IPA",
     abv: "6%",
     description: "Hazy IPA with thiolized yeast (thiols are flavor compounds) bringing tropical fruit flavors & aromas to this hop-heavy beer.",
-    image: "https://www.spearfishbrewing.com/wp-content/uploads/2023/01/20230112_140208-169x300.jpg",
-    award: null,
+    image: "/images/thiol-by-combat.jpg",
+    award: "2024 International Beer Awards Silver",
   },
   {
     name: "Big Bird Bones Barrel-Aged Bottle",
     style: "Barrel-Aged Imperial Stout",
     abv: "16.5%",
     description: "Batch #1 of our Barrel-Aged Series. Our Bird Bones Imperial Stout was aged in malted whiskey barrels for 6 months then blended. Smooth, lightly carbonated, & bold. 500ml bottle $16 To-go only.",
-    image: null,
+    image: "/images/big-bird-bones.jpg",
     award: null,
   },
   {
