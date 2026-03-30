@@ -3,10 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 
 const navItems = [
-  { label: "Home", path: "/" },
-  { label: "Beer", path: "/beers" },
-  { label: "Food", path: "/menu" },
-  { label: "Contact Us", path: "/contact-us" },
+  { label: "Home", path: "/", external: false },
+  { label: "Beer", path: "/beers", external: false },
+  { label: "Food", path: "/menu", external: false },
+  { label: "Shop", path: "https://spearfish-brewing.square.site/", external: true },
+  { label: "Contact Us", path: "/contact-us", external: false },
 ];
 
 const Header = () => {
@@ -26,19 +27,31 @@ const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
-                location.pathname === item.path
-                  ? "text-trust-gold"
-                  : "text-dark-surface-foreground hover:text-trust-gold"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.external ? (
+              <a
+                key={item.path}
+                href={item.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold uppercase tracking-wider transition-colors text-dark-surface-foreground hover:text-trust-gold"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
+                  location.pathname === item.path
+                    ? "text-trust-gold"
+                    : "text-dark-surface-foreground hover:text-trust-gold"
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
           <a
             href="tel:605-717-6999"
             className="ml-2 inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-5 py-2.5 rounded text-sm font-bold uppercase tracking-wider transition-colors"
@@ -62,20 +75,33 @@ const Header = () => {
       {mobileOpen && (
         <div className="md:hidden bg-dark-surface border-t border-dark-surface pb-6">
           <nav className="container-site flex flex-col gap-4 pt-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setMobileOpen(false)}
-                className={`text-base font-semibold uppercase tracking-wider py-2 transition-colors ${
-                  location.pathname === item.path
-                    ? "text-trust-gold"
-                    : "text-dark-surface-foreground hover:text-trust-gold"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.external ? (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-base font-semibold uppercase tracking-wider py-2 transition-colors text-dark-surface-foreground hover:text-trust-gold"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-base font-semibold uppercase tracking-wider py-2 transition-colors ${
+                    location.pathname === item.path
+                      ? "text-trust-gold"
+                      : "text-dark-surface-foreground hover:text-trust-gold"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
             <a
               href="tel:605-717-6999"
               className="inline-flex items-center justify-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-5 py-3 rounded text-sm font-bold uppercase tracking-wider transition-colors mt-2"
