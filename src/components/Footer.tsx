@@ -25,18 +25,30 @@ const Footer = () => {
             <h4 className="text-sm font-bold uppercase tracking-wider mb-4 text-trust-gold">Navigation</h4>
             <ul className="space-y-2.5">
               {[
-                { label: "Home", path: "/" },
-                { label: "Beers", path: "/beers" },
-                { label: "Food Menu", path: "/menu" },
-                { label: "Contact", path: "/contact-us" },
+                { label: "Home", path: "/", external: false },
+                { label: "Beers", path: "/beers", external: false },
+                { label: "Food Menu", path: "/menu", external: false },
+                { label: "Shop", path: "https://spearfish-brewing.square.site/", external: true },
+                { label: "Contact", path: "/contact-us", external: false },
               ].map((item) => (
-                <li key={item.path}>
-                  <Link
-                    to={item.path}
-                    className="text-sm text-dark-surface-foreground/70 hover:text-trust-gold transition-colors"
-                  >
-                    {item.label}
-                  </Link>
+                <li key={item.label}>
+                  {item.external ? (
+                    <a
+                      href={item.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-dark-surface-foreground/70 hover:text-trust-gold transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={item.path}
+                      className="text-sm text-dark-surface-foreground/70 hover:text-trust-gold transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
