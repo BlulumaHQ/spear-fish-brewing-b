@@ -30,22 +30,29 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <ScrollToTop />
-        <Header />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/beers" element={<Beers />} />
-          <Route path="/all-beers" element={<AllBeers />} />
-          <Route path="/menu" element={<FoodMenu />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact-us" element={<Contact />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/sitemap" element={<SitemapPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <Footer />
-        <StickyCTA />
+        <PreviewLockProvider>
+          <PreviewTopBar />
+          <PreviewRouteWatcher />
+          <PreviewPopup />
+          <ScrollToTop />
+          <div style={{ paddingTop: '40px' }}>
+            <Header />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/beers" element={<Beers />} />
+              <Route path="/all-beers" element={<AllBeers />} />
+              <Route path="/menu" element={<FoodMenu />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact-us" element={<Contact />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/sitemap" element={<SitemapPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <Footer />
+          </div>
+          <StickyCTA />
+        </PreviewLockProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
