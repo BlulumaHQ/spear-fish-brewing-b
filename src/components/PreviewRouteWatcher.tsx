@@ -8,6 +8,9 @@ const PreviewRouteWatcher = () => {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    // Homepage must NEVER auto-open the popup
+    if (location.pathname === "/") return;
+
     timerRef.current = setTimeout(() => {
       openPopup();
     }, 1000);
