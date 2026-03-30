@@ -181,17 +181,21 @@ const PreviewPopup = () => {
               <p className="text-[hsl(40,6%,50%)] text-xs leading-relaxed mb-5 max-w-[220px]">
                 The upgraded version designed to improve conversions and customer engagement.
               </p>
-              <button
-                onClick={isVersionB ? () => handlePayment(STRIPE_799) : undefined}
-                disabled={!isVersionB}
-                className={`w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg transition-colors ${
-                  !isVersionB
-                    ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
-                    : "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
-                }`}
-              >
-                Get Premium Version
-              </button>
+              {!isVersionB ? (
+                <button
+                  disabled
+                  className="w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed pointer-events-none"
+                >
+                  Get Premium Version
+                </button>
+              ) : (
+                <button
+                  onClick={() => handlePayment(STRIPE_799)}
+                  className="w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)] transition-colors"
+                >
+                  Get Premium Version
+                </button>
+              )}
             </div>
           </div>
         </div>
