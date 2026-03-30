@@ -122,11 +122,12 @@ const PreviewPopup = () => {
                   We refine your website based on your feedback before launch.
                 </p>
                 <button
-                  onClick={() => handlePayment(STRIPE_499)}
+                  onClick={!isVersionB ? () => handlePayment(STRIPE_499) : undefined}
+                  disabled={isVersionB}
                   className={`w-full font-bold text-xs uppercase tracking-wider py-2 rounded-lg transition-colors ${
-                    !isVersionB
-                      ? "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
-                      : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)]"
+                    isVersionB
+                      ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
+                      : "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
                   }`}
                 >
                   Start With Revision
