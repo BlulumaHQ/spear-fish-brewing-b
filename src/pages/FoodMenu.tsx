@@ -87,22 +87,23 @@ const FoodMenu = () => {
   return (
     <main className="pt-20 pb-16 md:pb-0">
       {/* Hero */}
-      <section className="relative py-20 md:py-28 bg-dark-surface overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+      <section className="relative py-24 md:py-36 bg-dark-surface overflow-hidden">
+        <div className="absolute inset-0">
           <img
             src="https://www.spearfishbrewing.com/wp-content/uploads/2023/09/Snapchat-420050819-1024x768.jpg"
             alt=""
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-25"
             loading="lazy"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--dark-surface))] to-transparent" />
         </div>
         <div className="relative z-10 container-site text-center">
-          <p className="text-trust-gold text-sm font-bold uppercase tracking-[0.2em] mb-3">SBC Kitchen</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-dark-surface-foreground mb-4">
+          <p className="text-trust-gold text-xs font-bold uppercase tracking-[0.25em] mb-4">SBC Kitchen</p>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-dark-surface-foreground mb-4 leading-[1.05]">
             SBC Kitchen Now Open!
           </h1>
           <p className="text-dark-surface-foreground/70 text-lg max-w-2xl mx-auto">
-            Offering paninis, flatbreads, wings, nachos & more — built for sharing with friends and family.
+            Paninis, flatbreads, wings, nachos &amp; more — built for sharing with friends and family.
           </p>
         </div>
       </section>
@@ -110,12 +111,11 @@ const FoodMenu = () => {
       {/* Menu Items */}
       <section className="section-padding bg-background">
         <div className="container-site max-w-4xl">
-          <div className="space-y-8">
+          <div className="space-y-6">
             {menuItems.map((item) => (
-              <div key={item.name} className="bg-card rounded-lg border border-border overflow-hidden">
+              <div key={item.name} className="bg-card rounded-lg border border-border overflow-hidden hover:shadow-lg transition-shadow">
                 <div className="flex flex-col md:flex-row">
-                  {/* Image */}
-                  <div className="md:w-56 w-full h-56 md:h-auto flex-shrink-0 bg-muted overflow-hidden">
+                  <div className="md:w-56 w-full h-52 md:h-auto flex-shrink-0 bg-muted overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -123,7 +123,6 @@ const FoodMenu = () => {
                       loading="lazy"
                     />
                   </div>
-                  {/* Content */}
                   <div className="p-6 flex-1">
                     <div className="flex items-start justify-between gap-4 mb-2">
                       <h2 className="text-xl font-bold text-foreground">{item.name}</h2>
@@ -158,15 +157,15 @@ const FoodMenu = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-padding-sm bg-section-alt">
+      <section className="section-padding-sm bg-dark-surface">
         <div className="container-site text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Pair Your Meal With Craft Beer</h2>
-          <p className="text-muted-foreground mb-6 max-w-lg mx-auto">Browse our full selection of sixteen beers on tap.</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-dark-surface-foreground mb-4">Pair Your Meal With Craft Beer</h2>
+          <p className="text-dark-surface-foreground/60 mb-6 max-w-lg mx-auto">Browse our full selection of sixteen beers on tap.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="tel:605-717-6999" className="inline-flex items-center justify-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-7 py-3.5 rounded text-sm font-bold uppercase tracking-wider transition-colors">
               <Phone className="w-4 h-4" /> Call Now
             </a>
-            <Link to="/beers" className="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-7 py-3.5 rounded text-sm font-bold uppercase tracking-wider transition-colors">
+            <Link to="/beers" className="inline-flex items-center justify-center gap-2 border-2 border-dark-surface-foreground/20 text-dark-surface-foreground hover:border-trust-gold hover:text-trust-gold px-7 py-3.5 rounded text-sm font-bold uppercase tracking-wider transition-colors">
               View Our Beer <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
