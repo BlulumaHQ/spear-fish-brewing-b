@@ -12,13 +12,19 @@ const PreviewPopup = () => {
   const versionAUrl = "https://spear-fish-brewing-a.lovable.app/";
   const versionBUrl = "https://spear-fish-brewing-b.lovable.app/";
 
-  const handleClick = (targetUrl: string) => {
-    window.open(targetUrl, "_blank");
+  const handlePayment = (amount: number) => {
+    // Stripe checkout placeholder — connect Stripe to enable
+    console.log(`Stripe checkout: $${amount}`);
+  };
+
+  const handleViewVersion = (url: string) => {
+    window.open(url, "_blank");
   };
 
   return (
     <>
-      <div className="fixed inset-0 z-[10000] bg-black/50" onClick={closePopup} />
+      {/* Subtle overlay — no blur, content stays readable */}
+      <div className="fixed inset-0 z-[10000] bg-black/40" onClick={closePopup} />
       <div
         className="fixed z-[10001] bg-[hsl(36,3%,13%)] text-[hsl(40,6%,92%)] rounded-xl shadow-2xl w-[96vw] max-w-4xl p-5 md:p-8 overflow-y-auto max-h-[92vh]"
         style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
@@ -50,7 +56,6 @@ const PreviewPopup = () => {
           ))}
         </div>
 
-        {/* Section Title */}
         <h3 className="text-center text-sm md:text-base font-semibold text-[hsl(42,76%,55%)] mb-4 tracking-wide uppercase">
           Choose Your Website Version
         </h3>
@@ -61,7 +66,7 @@ const PreviewPopup = () => {
           <div
             className={`rounded-xl p-4 md:p-5 transition-all ${
               isVersionB
-                ? "bg-[hsl(36,3%,15%)] border border-[hsl(40,6%,20%)] opacity-80"
+                ? "bg-[hsl(36,3%,15%)] border border-[hsl(40,6%,20%)] opacity-60"
                 : "bg-[hsl(36,3%,16%)] border-2 border-[hsl(40,6%,28%)]"
             }`}
           >
@@ -77,17 +82,17 @@ const PreviewPopup = () => {
                 <h4 className="font-bold text-sm">Launch As-Is</h4>
                 <p className="text-xl font-black text-[hsl(40,6%,80%)] my-1">$299</p>
                 <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
-                  Launch exactly as shown in this version.
+                  Get your website exactly as shown in this preview. Fastest way to go live.
                 </p>
                 <button
-                  onClick={() => handleClick(versionAUrl)}
+                  onClick={() => handlePayment(299)}
                   className="w-full border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-bold uppercase tracking-wider py-2 rounded-lg transition-colors"
                 >
                   Launch This Version
                 </button>
               </div>
 
-              {/* $499 */}
+              {/* $499 — highlighted on Version A */}
               <div
                 className={`relative rounded-lg p-3 flex flex-col items-center text-center ${
                   !isVersionB
@@ -105,13 +110,13 @@ const PreviewPopup = () => {
                   ⭐ Most Popular
                 </span>
                 <Star className={`w-5 h-5 mb-1.5 mt-1 ${!isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,45%)]"}`} />
-                <h4 className="font-bold text-sm">Launch + 1 Revision</h4>
+                <h4 className="font-bold text-sm">Launch + 2 Revisions</h4>
                 <p className={`text-xl font-black my-1 ${!isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,80%)]"}`}>$499</p>
                 <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
-                  We refine this version based on your feedback before launch.
+                  We refine your website based on your feedback before launch.
                 </p>
                 <button
-                  onClick={() => handleClick(versionAUrl)}
+                  onClick={() => handlePayment(499)}
                   className={`w-full font-bold text-xs uppercase tracking-wider py-2 rounded-lg transition-colors ${
                     !isVersionB
                       ? "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
@@ -129,7 +134,7 @@ const PreviewPopup = () => {
             className={`rounded-xl p-4 md:p-5 transition-all flex flex-col ${
               isVersionB
                 ? "bg-[hsl(36,3%,17%)] border-2 border-[hsl(42,76%,55%)] shadow-[0_0_30px_hsl(42,76%,55%,0.12)]"
-                : "bg-[hsl(36,3%,15%)] border border-[hsl(40,6%,20%)] opacity-80"
+                : "bg-[hsl(36,3%,15%)] border border-[hsl(40,6%,20%)] opacity-60"
             }`}
           >
             <div className="text-center mb-4">
@@ -159,10 +164,10 @@ const PreviewPopup = () => {
               <h4 className="font-bold text-base md:text-lg">Premium Conversion</h4>
               <p className={`text-3xl md:text-4xl font-black my-2 ${isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,80%)]"}`}>$799</p>
               <p className="text-[hsl(40,6%,50%)] text-xs leading-relaxed mb-5 max-w-[220px]">
-                Designed to improve conversions and customer engagement.
+                The upgraded version designed to improve conversions and customer engagement.
               </p>
               <button
-                onClick={() => handleClick(versionBUrl)}
+                onClick={() => handlePayment(799)}
                 className={`w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg transition-colors ${
                   isVersionB
                     ? "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
@@ -175,24 +180,20 @@ const PreviewPopup = () => {
           </div>
         </div>
 
-        {/* A/B Navigation */}
+        {/* A/B Navigation — separate from payment */}
         <div className="flex gap-3 mb-4">
-          <a
-            href={versionAUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => handleViewVersion(versionAUrl)}
             className="flex-1 text-center border border-[hsl(40,6%,25%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-semibold uppercase tracking-wider py-2 rounded-lg transition-colors"
           >
             View Version A
-          </a>
-          <a
-            href={versionBUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          </button>
+          <button
+            onClick={() => handleViewVersion(versionBUrl)}
             className="flex-1 text-center border border-[hsl(40,6%,25%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-semibold uppercase tracking-wider py-2 rounded-lg transition-colors"
           >
             View Version B
-          </a>
+          </button>
         </div>
 
         <div className="flex items-center justify-center gap-1.5 text-[hsl(40,6%,40%)] text-[10px]">
