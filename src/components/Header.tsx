@@ -27,19 +27,31 @@ const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
-                location.pathname === item.path
-                  ? "text-trust-gold"
-                  : "text-dark-surface-foreground hover:text-trust-gold"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.external ? (
+              <a
+                key={item.path}
+                href={item.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold uppercase tracking-wider transition-colors text-dark-surface-foreground hover:text-trust-gold"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
+                  location.pathname === item.path
+                    ? "text-trust-gold"
+                    : "text-dark-surface-foreground hover:text-trust-gold"
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
           <a
             href="tel:605-717-6999"
             className="ml-2 inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-5 py-2.5 rounded text-sm font-bold uppercase tracking-wider transition-colors"
