@@ -212,7 +212,7 @@ const PreviewPopup = () => {
               </button>
               <button
                 disabled
-                className="flex-1 text-center border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] text-xs font-semibold uppercase tracking-wider py-2 rounded-lg cursor-not-allowed"
+                className="flex-1 text-center border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] text-xs font-semibold uppercase tracking-wider py-2 rounded-lg cursor-not-allowed pointer-events-none"
               >
                 View Version B
               </button>
