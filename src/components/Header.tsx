@@ -1,0 +1,93 @@
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Phone } from "lucide-react";
+
+const navItems = [
+  { label: "Home", path: "/" },
+  { label: "Beer", path: "/beers" },
+  { label: "Food", path: "/menu" },
+  { label: "Contact Us", path: "/contact-us" },
+];
+
+const Header = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-md border-b border-dark-surface">
+      <div className="container-site flex items-center justify-between h-20">
+        <Link to="/" className="flex-shrink-0" onClick={() => setMobileOpen(false)}>
+          <img
+            src="https://www.spearfishbrewing.com/wp-content/uploads/2018/02/SBC-LOGO-for-Site.png"
+            alt="Spearfish Brewing Company"
+            className="h-[75px] w-auto"
+          />
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
+                location.pathname === item.path
+                  ? "text-trust-gold"
+                  : "text-dark-surface-foreground hover:text-trust-gold"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href="tel:605-717-6999"
+            className="ml-2 inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-5 py-2.5 rounded text-sm font-bold uppercase tracking-wider transition-colors"
+          >
+            <Phone className="w-4 h-4" />
+            Call Now
+          </a>
+        </nav>
+
+        {/* Mobile toggle */}
+        <button
+          className="md:hidden text-dark-surface-foreground p-2"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="md:hidden bg-dark-surface border-t border-dark-surface pb-6">
+          <nav className="container-site flex flex-col gap-4 pt-4">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setMobileOpen(false)}
+                className={`text-base font-semibold uppercase tracking-wider py-2 transition-colors ${
+                  location.pathname === item.path
+                    ? "text-trust-gold"
+                    : "text-dark-surface-foreground hover:text-trust-gold"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <a
+              href="tel:605-717-6999"
+              className="inline-flex items-center justify-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-5 py-3 rounded text-sm font-bold uppercase tracking-wider transition-colors mt-2"
+            >
+              <Phone className="w-4 h-4" />
+              Call Now
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;
