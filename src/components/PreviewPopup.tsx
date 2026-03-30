@@ -85,17 +85,21 @@ const PreviewPopup = () => {
                 <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
                   Get your website exactly as shown in this version. Fastest way to go live.
                 </p>
-                <button
-                  onClick={!isVersionB ? () => handlePayment(STRIPE_299) : undefined}
-                  disabled={isVersionB}
-                  className={`w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg transition-colors ${
-                    isVersionB
-                      ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
-                      : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)]"
-                  }`}
-                >
-                  Launch This Version
-                </button>
+                {isVersionB ? (
+                  <button
+                    disabled
+                    className="w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed pointer-events-none"
+                  >
+                    Launch This Version
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => handlePayment(STRIPE_299)}
+                    className="w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] transition-colors"
+                  >
+                    Launch This Version
+                  </button>
+                )}
               </div>
 
               {/* $499 — highlighted on Version A */}
@@ -121,17 +125,21 @@ const PreviewPopup = () => {
                 <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
                   We refine your website based on your feedback before launch.
                 </p>
-                <button
-                  onClick={!isVersionB ? () => handlePayment(STRIPE_499) : undefined}
-                  disabled={isVersionB}
-                  className={`w-full font-bold text-xs uppercase tracking-wider py-2 rounded-lg transition-colors ${
-                    isVersionB
-                      ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
-                      : "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
-                  }`}
-                >
-                  Start With Revision
-                </button>
+                {isVersionB ? (
+                  <button
+                    disabled
+                    className="w-full font-bold text-xs uppercase tracking-wider py-2 rounded-lg border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed pointer-events-none"
+                  >
+                    Start With Revision
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => handlePayment(STRIPE_499)}
+                    className="w-full font-bold text-xs uppercase tracking-wider py-2 rounded-lg bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)] transition-colors"
+                  >
+                    Start With Revision
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -173,17 +181,21 @@ const PreviewPopup = () => {
               <p className="text-[hsl(40,6%,50%)] text-xs leading-relaxed mb-5 max-w-[220px]">
                 The upgraded version designed to improve conversions and customer engagement.
               </p>
-              <button
-                onClick={isVersionB ? () => handlePayment(STRIPE_799) : undefined}
-                disabled={!isVersionB}
-                className={`w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg transition-colors ${
-                  !isVersionB
-                    ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
-                    : "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
-                }`}
-              >
-                Get Premium Version
-              </button>
+              {!isVersionB ? (
+                <button
+                  disabled
+                  className="w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed pointer-events-none"
+                >
+                  Get Premium Version
+                </button>
+              ) : (
+                <button
+                  onClick={() => handlePayment(STRIPE_799)}
+                  className="w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)] transition-colors"
+                >
+                  Get Premium Version
+                </button>
+              )}
             </div>
           </div>
         </div>
