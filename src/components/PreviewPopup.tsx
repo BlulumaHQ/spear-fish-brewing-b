@@ -1,5 +1,5 @@
 import { usePreviewLock } from "./PreviewLockContext";
-import { X, CheckCircle, FileEdit, Rocket, Lock, Star, Zap, Crown } from "lucide-react";
+import { X, CheckCircle, FileEdit, Rocket, Lock, Star, Crown, Zap } from "lucide-react";
 
 const PreviewPopup = () => {
   const { isPopupOpen, closePopup } = usePreviewLock();
@@ -8,40 +8,19 @@ const PreviewPopup = () => {
 
   const host = window.location.hostname;
   const isVersionB = host.includes("spear-fish-brewing-b") || host.includes("d514d8ed-42db-4750-8e3a-3f4e7793d3a6");
-  const highlightIndex = isVersionB ? 2 : 1;
 
-  const plans = [
-    {
-      title: "Launch As-Is",
-      price: "$299",
-      badge: null,
-      icon: Zap,
-      desc: "Get your website exactly as shown in the preview. Fastest way to go live.",
-      cta: "Launch This Version",
-    },
-    {
-      title: "Launch + 1 Revision",
-      price: "$499",
-      badge: "⭐ Most Popular",
-      icon: Star,
-      desc: "We refine your website based on your feedback before launch.",
-      cta: "Start With Revision",
-    },
-    {
-      title: "Premium Conversion",
-      price: "$799",
-      badge: "👑 Premium",
-      icon: Crown,
-      desc: "The upgraded version designed to improve conversions and customer engagement.",
-      cta: "Get Premium Version",
-    },
-  ];
+  const versionAUrl = "https://spear-fish-brewing-a.lovable.app/";
+  const versionBUrl = "https://spear-fish-brewing-b.lovable.app/";
+
+  const handleClick = (targetUrl: string) => {
+    window.open(targetUrl, "_blank");
+  };
 
   return (
     <>
       <div className="fixed inset-0 z-[10000] bg-black/50" onClick={closePopup} />
       <div
-        className="fixed z-[10001] bg-[hsl(36,3%,13%)] text-[hsl(40,6%,92%)] rounded-xl shadow-2xl w-[96vw] max-w-3xl p-5 md:p-8 overflow-y-auto max-h-[92vh]"
+        className="fixed z-[10001] bg-[hsl(36,3%,13%)] text-[hsl(40,6%,92%)] rounded-xl shadow-2xl w-[96vw] max-w-4xl p-5 md:p-8 overflow-y-auto max-h-[92vh]"
         style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
       >
         <button
@@ -73,58 +52,133 @@ const PreviewPopup = () => {
 
         {/* Section Title */}
         <h3 className="text-center text-sm md:text-base font-semibold text-[hsl(42,76%,55%)] mb-4 tracking-wide uppercase">
-          Choose How You Want to Launch
+          Choose Your Website Version
         </h3>
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
-          {plans.map((plan, i) => {
-            const isHighlighted = i === highlightIndex;
-            return (
-              <div
-                key={i}
-                className={`relative rounded-xl p-4 md:p-5 flex flex-col items-center text-center transition-all duration-300 ${
-                  isHighlighted
-                    ? "bg-[hsl(36,3%,18%)] border-2 border-[hsl(42,76%,55%)] scale-[1.03] shadow-[0_0_24px_hsl(42,76%,55%,0.2)]"
-                    : "bg-[hsl(36,3%,16%)] border border-[hsl(40,6%,22%)]"
-                }`}
-              >
-                {plan.badge && (
-                  <span
-                    className={`absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] md:text-xs font-bold px-3 py-0.5 rounded-full whitespace-nowrap ${
-                      isHighlighted
-                        ? "bg-[hsl(42,76%,55%)] text-[hsl(36,3%,10%)]"
-                        : "bg-[hsl(36,3%,22%)] text-[hsl(40,6%,65%)]"
-                    }`}
-                  >
-                    {plan.badge}
-                  </span>
-                )}
-                <plan.icon className={`w-7 h-7 mb-2 mt-1 ${isHighlighted ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,45%)]"}`} />
-                <h4 className="font-bold text-sm md:text-base mb-0.5">{plan.title}</h4>
-                <p className={`text-2xl md:text-3xl font-black mb-2 ${isHighlighted ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,85%)]"}`}>
-                  {plan.price}
+        {/* Grouped Pricing */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          {/* Preview A Group */}
+          <div
+            className={`rounded-xl p-4 md:p-5 transition-all ${
+              isVersionB
+                ? "bg-[hsl(36,3%,15%)] border border-[hsl(40,6%,20%)] opacity-80"
+                : "bg-[hsl(36,3%,16%)] border-2 border-[hsl(40,6%,28%)]"
+            }`}
+          >
+            <div className="text-center mb-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-[hsl(40,6%,55%)]">Preview A</span>
+              <p className="text-[10px] text-[hsl(40,6%,40%)] mt-0.5">Clean, functional version</p>
+            </div>
+
+            <div className="space-y-3">
+              {/* $299 */}
+              <div className="rounded-lg bg-[hsl(36,3%,14%)] border border-[hsl(40,6%,22%)] p-3 flex flex-col items-center text-center">
+                <Zap className="w-5 h-5 text-[hsl(40,6%,45%)] mb-1.5" />
+                <h4 className="font-bold text-sm">Launch As-Is</h4>
+                <p className="text-xl font-black text-[hsl(40,6%,80%)] my-1">$299</p>
+                <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
+                  Launch exactly as shown in this version.
                 </p>
-                <p className="text-[hsl(40,6%,55%)] text-xs leading-relaxed mb-4 min-h-[36px]">{plan.desc}</p>
                 <button
-                  onClick={() => window.open("https://spear-fish-brewing-b.lovable.app/", "_blank")}
-                  className={`w-full font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg transition-colors ${
-                    isHighlighted
-                      ? "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
-                      : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,75%)] hover:text-[hsl(42,76%,55%)]"
-                  }`}
+                  onClick={() => handleClick(versionAUrl)}
+                  className="w-full border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-bold uppercase tracking-wider py-2 rounded-lg transition-colors"
                 >
-                  {plan.cta}
+                  Launch This Version
                 </button>
               </div>
-            );
-          })}
+
+              {/* $499 */}
+              <div
+                className={`relative rounded-lg p-3 flex flex-col items-center text-center ${
+                  !isVersionB
+                    ? "bg-[hsl(36,3%,18%)] border-2 border-[hsl(42,76%,55%)] shadow-[0_0_20px_hsl(42,76%,55%,0.15)] scale-[1.02]"
+                    : "bg-[hsl(36,3%,14%)] border border-[hsl(40,6%,22%)]"
+                }`}
+              >
+                <span
+                  className={`absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-3 py-0.5 rounded-full whitespace-nowrap ${
+                    !isVersionB
+                      ? "bg-[hsl(42,76%,55%)] text-[hsl(36,3%,10%)]"
+                      : "bg-[hsl(36,3%,22%)] text-[hsl(40,6%,60%)]"
+                  }`}
+                >
+                  ⭐ Most Popular
+                </span>
+                <Star className={`w-5 h-5 mb-1.5 mt-1 ${!isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,45%)]"}`} />
+                <h4 className="font-bold text-sm">Launch + 1 Revision</h4>
+                <p className={`text-xl font-black my-1 ${!isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,80%)]"}`}>$499</p>
+                <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
+                  We refine this version based on your feedback before launch.
+                </p>
+                <button
+                  onClick={() => handleClick(versionAUrl)}
+                  className={`w-full font-bold text-xs uppercase tracking-wider py-2 rounded-lg transition-colors ${
+                    !isVersionB
+                      ? "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
+                      : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)]"
+                  }`}
+                >
+                  Start With Revision
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Preview B Group */}
+          <div
+            className={`rounded-xl p-4 md:p-5 transition-all flex flex-col ${
+              isVersionB
+                ? "bg-[hsl(36,3%,17%)] border-2 border-[hsl(42,76%,55%)] shadow-[0_0_30px_hsl(42,76%,55%,0.12)]"
+                : "bg-[hsl(36,3%,15%)] border border-[hsl(40,6%,20%)] opacity-80"
+            }`}
+          >
+            <div className="text-center mb-4">
+              <span className={`text-xs font-bold uppercase tracking-widest ${isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,55%)]"}`}>
+                Preview B
+              </span>
+              <p className="text-[10px] text-[hsl(40,6%,40%)] mt-0.5">Premium conversion version</p>
+            </div>
+
+            <div
+              className={`relative rounded-lg p-4 md:p-5 flex flex-col items-center text-center flex-1 ${
+                isVersionB
+                  ? "bg-[hsl(36,3%,19%)] border-2 border-[hsl(42,76%,55%)] shadow-[0_0_24px_hsl(42,76%,55%,0.2)] scale-[1.02]"
+                  : "bg-[hsl(36,3%,14%)] border border-[hsl(40,6%,22%)]"
+              }`}
+            >
+              <span
+                className={`absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-3 py-0.5 rounded-full whitespace-nowrap ${
+                  isVersionB
+                    ? "bg-[hsl(42,76%,55%)] text-[hsl(36,3%,10%)]"
+                    : "bg-[hsl(36,3%,22%)] text-[hsl(40,6%,60%)]"
+                }`}
+              >
+                👑 Premium
+              </span>
+              <Crown className={`w-8 h-8 mb-2 mt-2 ${isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,45%)]"}`} />
+              <h4 className="font-bold text-base md:text-lg">Premium Conversion</h4>
+              <p className={`text-3xl md:text-4xl font-black my-2 ${isVersionB ? "text-[hsl(42,76%,55%)]" : "text-[hsl(40,6%,80%)]"}`}>$799</p>
+              <p className="text-[hsl(40,6%,50%)] text-xs leading-relaxed mb-5 max-w-[220px]">
+                Designed to improve conversions and customer engagement.
+              </p>
+              <button
+                onClick={() => handleClick(versionBUrl)}
+                className={`w-full font-bold text-xs uppercase tracking-wider py-3 rounded-lg transition-colors ${
+                  isVersionB
+                    ? "bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,10%)]"
+                    : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)]"
+                }`}
+              >
+                Get Premium Version
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* A/B Navigation */}
         <div className="flex gap-3 mb-4">
           <a
-            href="https://spear-fish-brewing-a.lovable.app/"
+            href={versionAUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 text-center border border-[hsl(40,6%,25%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-semibold uppercase tracking-wider py-2 rounded-lg transition-colors"
@@ -132,7 +186,7 @@ const PreviewPopup = () => {
             View Version A
           </a>
           <a
-            href="https://spear-fish-brewing-b.lovable.app/"
+            href={versionBUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 text-center border border-[hsl(40,6%,25%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-semibold uppercase tracking-wider py-2 rounded-lg transition-colors"
