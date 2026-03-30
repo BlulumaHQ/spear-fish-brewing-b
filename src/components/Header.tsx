@@ -6,6 +6,7 @@ const navItems = [
   { label: "Home", path: "/", external: false },
   { label: "Beer", path: "/beers", external: false },
   { label: "Food", path: "/menu", external: false },
+  { label: "About", path: "/about", external: false },
   { label: "Shop", path: "https://spearfish-brewing.square.site/", external: true },
   { label: "Contact Us", path: "/contact-us", external: false },
 ];
@@ -13,6 +14,8 @@ const navItems = [
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-md border-b border-dark-surface">
@@ -27,31 +30,50 @@ const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) =>
-            item.external ? (
-              <a
-                key={item.path}
-                href={item.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold uppercase tracking-wider transition-colors text-dark-surface-foreground hover:text-trust-gold"
-              >
-                {item.label}
-              </a>
-            ) : (
+          {navItems.map((item) => {
+            const active = !item.external && isActive(item.path);
+            const baseClasses = "relative text-sm font-semibold uppercase tracking-wider transition-colors group flex flex-col items-center";
+
+            if (item.external) {
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${baseClasses} text-dark-surface-foreground hover:text-trust-gold`}
+                >
+                  <img
+                    src="/images/icon-up.svg"
+                    alt=""
+                    className="w-4 h-3.5 mb-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  />
+                  <span>{item.label}</span>
+                </a>
+              );
+            }
+
+            return (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
-                  location.pathname === item.path
-                    ? "text-trust-gold"
+                className={`${baseClasses} ${
+                  active
+                    ? "text-trust-gold border-b-2 border-trust-gold pb-0"
                     : "text-dark-surface-foreground hover:text-trust-gold"
                 }`}
               >
-                {item.label}
+                {!active && (
+                  <img
+                    src="/images/icon-up.svg"
+                    alt=""
+                    className="w-4 h-3.5 mb-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  />
+                )}
+                <span>{item.label}</span>
               </Link>
-            )
-          )}
+            );
+          })}
           <a
             href="tel:605-717-6999"
             className="ml-2 inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground px-5 py-2.5 rounded text-sm font-bold uppercase tracking-wider transition-colors"
@@ -93,8 +115,8 @@ const Header = () => {
                   to={item.path}
                   onClick={() => setMobileOpen(false)}
                   className={`text-base font-semibold uppercase tracking-wider py-2 transition-colors ${
-                    location.pathname === item.path
-                      ? "text-trust-gold"
+                    isActive(item.path)
+                      ? "text-trust-gold border-l-2 border-trust-gold pl-3"
                       : "text-dark-surface-foreground hover:text-trust-gold"
                   }`}
                 >
