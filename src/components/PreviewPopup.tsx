@@ -86,8 +86,13 @@ const PreviewPopup = () => {
                   Get your website exactly as shown in this version. Fastest way to go live.
                 </p>
                 <button
-                  onClick={() => handlePayment(STRIPE_299)}
-                  className="w-full border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] text-xs font-bold uppercase tracking-wider py-2 rounded-lg transition-colors"
+                  onClick={!isVersionB ? () => handlePayment(STRIPE_299) : undefined}
+                  disabled={isVersionB}
+                  className={`w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg transition-colors ${
+                    isVersionB
+                      ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
+                      : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)]"
+                  }`}
                 >
                   Launch This Version
                 </button>
