@@ -3,10 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 
 const navItems = [
-  { label: "Home", path: "/" },
-  { label: "Beer", path: "/beers" },
-  { label: "Food", path: "/menu" },
-  { label: "Contact Us", path: "/contact-us" },
+  { label: "Home", path: "/", external: false },
+  { label: "Beer", path: "/beers", external: false },
+  { label: "Food", path: "/menu", external: false },
+  { label: "Shop", path: "https://spearfish-brewing.square.site/", external: true },
+  { label: "Contact Us", path: "/contact-us", external: false },
 ];
 
 const Header = () => {
