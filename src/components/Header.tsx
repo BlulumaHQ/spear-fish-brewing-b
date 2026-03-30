@@ -18,7 +18,7 @@ const Header = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-md border-b border-dark-surface">
+    <header className="fixed top-[40px] left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-md border-b border-dark-surface">
       <div className="container-site flex items-center justify-between h-20">
         <Link to="/" className="flex-shrink-0" onClick={() => setMobileOpen(false)}>
           <img
