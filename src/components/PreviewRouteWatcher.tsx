@@ -8,9 +8,6 @@ const PreviewRouteWatcher = () => {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // Only trigger on internal pages (not homepage)
-    if (location.pathname === "/") return;
-
     timerRef.current = setTimeout(() => {
       openPopup();
     }, 1000);
