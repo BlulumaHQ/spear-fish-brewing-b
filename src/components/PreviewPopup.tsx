@@ -85,17 +85,21 @@ const PreviewPopup = () => {
                 <p className="text-[hsl(40,6%,50%)] text-[11px] leading-relaxed mb-3">
                   Get your website exactly as shown in this version. Fastest way to go live.
                 </p>
-                <button
-                  onClick={!isVersionB ? () => handlePayment(STRIPE_299) : undefined}
-                  disabled={isVersionB}
-                  className={`w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg transition-colors ${
-                    isVersionB
-                      ? "border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed"
-                      : "border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)]"
-                  }`}
-                >
-                  Launch This Version
-                </button>
+                {isVersionB ? (
+                  <button
+                    disabled
+                    className="w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg border border-[hsl(40,6%,18%)] text-[hsl(40,6%,30%)] cursor-not-allowed pointer-events-none"
+                  >
+                    Launch This Version
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => handlePayment(STRIPE_299)}
+                    className="w-full text-xs font-bold uppercase tracking-wider py-2 rounded-lg border border-[hsl(40,6%,30%)] hover:border-[hsl(42,76%,55%)] text-[hsl(40,6%,70%)] hover:text-[hsl(42,76%,55%)] transition-colors"
+                  >
+                    Launch This Version
+                  </button>
+                )}
               </div>
 
               {/* $499 — highlighted on Version A */}
