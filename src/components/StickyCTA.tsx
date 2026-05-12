@@ -5,7 +5,7 @@ const StickyCTA = () => {
     <>
       {/* Desktop: Fixed right-side buttons */}
       <div className="hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 flex-col gap-3">
-        <
+        <a
           href="tel:605-717-6999"
           className="bg-cta hover:bg-cta-hover text-cta-foreground p-3.5 rounded-l-lg shadow-lg transition-all hover:pr-6 group flex items-center gap-2"
           aria-label="Call us"
