@@ -1,20 +1,11 @@
 import { Phone, MapPin } from "lucide-react";
-import { usePreviewLock } from "./PreviewLockContext";
 
 const StickyCTA = () => {
-  const { openPopup } = usePreviewLock();
-
   return (
     <>
       {/* Desktop: Fixed right-side buttons */}
       <div className="hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 flex-col gap-3">
-        <button
-          onClick={openPopup}
-          className="bg-[hsl(42,76%,55%)] hover:bg-[hsl(42,76%,48%)] text-[hsl(36,3%,12%)] p-3.5 rounded-l-lg shadow-lg transition-all hover:pr-6 group flex items-center gap-2 font-bold text-sm uppercase tracking-wider cursor-pointer"
-        >
-          <span className="whitespace-nowrap">Activate Now</span>
-        </button>
-        <a
+        <
           href="tel:605-717-6999"
           className="bg-cta hover:bg-cta-hover text-cta-foreground p-3.5 rounded-l-lg shadow-lg transition-all hover:pr-6 group flex items-center gap-2"
           aria-label="Call us"

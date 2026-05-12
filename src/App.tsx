@@ -7,10 +7,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import ScrollToTop from "@/components/ScrollToTop";
-import { PreviewLockProvider } from "@/components/PreviewLockContext";
-import PreviewTopBar from "@/components/PreviewTopBar";
-import PreviewPopup from "@/components/PreviewPopup";
-import PreviewRouteWatcher from "@/components/PreviewRouteWatcher";
 import Index from "./pages/Index";
 import Beers from "./pages/Beers";
 import AllBeers from "./pages/AllBeers";
@@ -30,29 +26,22 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <PreviewLockProvider>
-          <PreviewTopBar />
-          <PreviewRouteWatcher />
-          <PreviewPopup />
-          <ScrollToTop />
-          <div style={{ paddingTop: '40px' }}>
-            <Header />
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/beers" element={<Beers />} />
-              <Route path="/all-beers" element={<AllBeers />} />
-              <Route path="/menu" element={<FoodMenu />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact-us" element={<Contact />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/sitemap" element={<SitemapPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            <Footer />
-          </div>
-          <StickyCTA />
-        </PreviewLockProvider>
+        <ScrollToTop />
+        <Header />
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/beers" element={<Beers />} />
+          <Route path="/all-beers" element={<AllBeers />} />
+          <Route path="/menu" element={<FoodMenu />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact-us" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/sitemap" element={<SitemapPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
+        <StickyCTA />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
