@@ -81,12 +81,12 @@ function BuildFlight() {
         </div>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((b) => (
-            <li key={b.name} className="fl-in">
+            <li key={b.name} className="fl-in min-w-0">
               <Tilt max={7} className="h-full">
                 <article className="flex h-full gap-4 border border-stout/15 bg-[#FBF6EC] p-5 shadow-[0_18px_30px_-24px_rgba(23,17,12,.6)]">
                   <GlassIcon b={b} />
                   <div className="min-w-0">
-                    <h3 className="text-[26px] leading-tight">{b.name}</h3>
+                    <h3 className="text-[26px] leading-tight [overflow-wrap:anywhere]">{b.name}</h3>
                     <p className="mt-1 text-[15px] font-semibold text-copper-d">{b.style} · <span className="tnum">{b.abv}%</span> ABV</p>
                     <p className="mt-2 text-[15px] leading-[1.55] text-roast">{b.note}</p>
                     {b.award && <p className="mt-2 text-[14px] font-bold uppercase tracking-[0.08em] text-stout">★ {b.award}</p>}

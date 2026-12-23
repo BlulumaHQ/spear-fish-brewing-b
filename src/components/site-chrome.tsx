@@ -133,16 +133,16 @@ export function SiteFooter() {
         <div className="grid grid-cols-[1.4fr_1fr] gap-8 text-[16px] leading-[1.8] lg:justify-self-end">
           <div>
             <p className="label mb-3 text-copper">Taproom</p>
-            <a href={FACTS.mapUrl} target="_blank" rel="noopener" className="block no-underline hover:text-copper">{FACTS.street}<br />{FACTS.city}</a>
+            <a href={FACTS.mapUrl} target="_blank" rel="noopener" className="block py-1.5 no-underline hover:text-copper">{FACTS.street}<br />{FACTS.city}</a>
             <a href={`mailto:${FACTS.email}`} className="mt-2 block text-[15px] no-underline [overflow-wrap:anywhere] hover:text-copper">{FACTS.email}</a>
             {HOURS.map((h) => <p key={h.days} className="tnum mt-2 text-malt">{h.days}<br /><span className="whitespace-nowrap text-foam">{h.open} – {h.close}</span></p>)}
           </div>
           <div>
             <p className="label mb-3 text-copper">Explore</p>
-            {NAV.map((m) => <FakeLink key={m.href} href={m.href} className="block no-underline hover:text-copper">{m.label}</FakeLink>)}
-            <a href={FACTS.shopUrl} target="_blank" rel="noopener" className="block no-underline hover:text-copper">Shop</a>
-            <a href={FACTS.facebook} target="_blank" rel="noopener" className="block no-underline hover:text-copper">Facebook</a>
-            <a href={FACTS.instagram} target="_blank" rel="noopener" className="block no-underline hover:text-copper">Instagram</a>
+            {NAV.map((m) => <FakeLink key={m.href} href={m.href} className="block py-1.5 no-underline hover:text-copper">{m.label}</FakeLink>)}
+            <a href={FACTS.shopUrl} target="_blank" rel="noopener" className="block py-1.5 no-underline hover:text-copper">Shop</a>
+            <a href={FACTS.facebook} target="_blank" rel="noopener" className="block py-1.5 no-underline hover:text-copper">Facebook</a>
+            <a href={FACTS.instagram} target="_blank" rel="noopener" className="block py-1.5 no-underline hover:text-copper">Instagram</a>
           </div>
         </div>
       </div>

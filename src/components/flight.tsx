@@ -116,7 +116,7 @@ export function Flight({ picked, onPick, paused = false }: { picked: number; onP
         );
       })}
       {FLIGHT.map((b, i) => (
-        <text key={b.name} x={XS[i]} y="452" textAnchor="middle" fontSize="18" fill={i === picked ? "#E0843E" : "#C9B9A3"} fontWeight={i === picked ? 700 : 500}>{b.abv}%</text>
+        <text key={b.name} x={XS[i]} y="440" textAnchor="middle" fontSize="15" fill={i === picked ? "#E0843E" : "#C9B9A3"} fontWeight={i === picked ? 700 : 500}><tspan x={XS[i]}>{b.name.replace(" By Combat", "").replace(" Beer", "")}</tspan><tspan x={XS[i]} dy="20">{b.abv}%</tspan></text>
       ))}
     </svg>
   );
